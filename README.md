@@ -47,9 +47,13 @@ proposal-copilot/
 
 ---
 
+> 🚀 **New here? Read [GETTING_STARTED.md](GETTING_STARTED.md)** for a click-by-click
+> setup guide (VS Code, where the API key goes, common errors).
+
 ## Prerequisites
 
-- **Python 3.10+**
+- **Python 3.10–3.12** (⚠️ avoid 3.13/3.14 — prebuilt library wheels aren't
+  published for them yet, so install fails trying to compile from source)
 - **Node.js 18+**
 - An **OpenRouter API key** (https://openrouter.ai/keys)
 - Your **existing Qdrant DB** from Notebook 1 (collection `proposal_knowledge_base`).

@@ -1,0 +1,27 @@
+# ============================================================
+# LITE dependencies — fast install, no compiler needed.
+#
+# Use this if you just want to RUN the app (generate proposals +
+# export DOCX) without the heavy ML libraries.
+#
+# It omits `qdrant-client` and `sentence-transformers` (Torch).
+# Those are ONLY needed for knowledge-base retrieval/evidence, which
+# requires the original Qdrant database to be attached. The app runs
+# fine without them — retrieval just returns no evidence and sections
+# are written from best practice.
+#
+# Install with:
+#   pip install -r requirements-lite.txt
+#
+# For the full experience (retrieval + evidence) use requirements.txt
+# instead, and make sure you're on Python 3.10–3.12.
+# ============================================================
+
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+httpx==0.28.1
+python-docx==1.1.2
+python-multipart==0.0.20
