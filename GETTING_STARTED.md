@@ -2,27 +2,32 @@
 
 A beginner-friendly guide to run Proposal Copilot on your own computer.
 
-> ⚠️ **IMPORTANT — use Python 3.12, not 3.14.**
-> Newer Python versions (3.13/3.14) don't have ready-made library files yet,
-> so pip tries to *compile from source* and fails with errors like
-> `linker 'link.exe' not found` or `Failed building wheel for pydantic-core`.
-> **Install Python 3.12** and you avoid all of that. See Step 0.
+> ✅ **Works on the latest Python (incl. 3.14).**
+> Use the **`requirements-lite.txt`** install in Step 4 — it's verified to
+> install on Python 3.10–3.14 using ready-made files only (no compiler, no
+> admin rights). This is the recommended path, especially on locked-down
+> work computers where you can't install anything.
+>
+> Only the *optional* full knowledge-base feature (`requirements.txt`) needs
+> Python 3.10–3.12, because PyTorch lags new Python releases. You do **not**
+> need it to run the app.
 
 ---
 
 ## Step 0: Install the tools (free)
 
 1. **VS Code** — https://code.visualstudio.com/
-2. **Python 3.12** — https://www.python.org/downloads/release/python-3128/
-   - Scroll to the bottom, download **"Windows installer (64-bit)"**.
+2. **Python** — https://www.python.org/downloads/ (any version **3.10 or newer**,
+   including the latest **3.14**, works with the lite install).
    - On the first install screen, **tick "Add python.exe to PATH"**.
    - (No admin rights? Choose **"Install for me only"** / **Customize installation**.)
 3. **Node.js (LTS)** — https://nodejs.org/
 
 Then **restart your computer** once.
 
-> Already have Python 3.13/3.14? You don't need to uninstall it — just *also*
-> install 3.12, and we'll point the project at 3.12 using the `py -3.12` command below.
+> 🔒 **On a locked-down work computer that already has Python and won't let you
+> install anything?** That's fine — just use the Python that's already there
+> (3.10+). The lite install in Step 4 needs no extra downloads or admin rights.
 
 ---
 
@@ -51,18 +56,18 @@ second one. Left = backend, Right = frontend.
 
 ```powershell
 cd backend
-py -3.12 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements-lite.txt
 copy .env.example .env
 ```
 
-- `py -3.12` forces Python **3.12** even if 3.14 is also installed. (Mac/Linux:
-  use `python3.12 -m venv .venv` and `source .venv/bin/activate`.)
-- `requirements-lite.txt` is a fast, compiler-free install. For full
-  knowledge-base retrieval later, use `requirements.txt` instead (needs the
-  Qdrant database attached).
+- Uses whatever Python you have (3.10+, including 3.14). (Mac/Linux: use
+  `python3 -m venv .venv` and `source .venv/bin/activate`.)
+- `requirements-lite.txt` is a fast, compiler-free install that works on the
+  newest Python. For the optional knowledge-base retrieval feature, use
+  `requirements.txt` instead (needs Python 3.10–3.12 and the Qdrant database).
 - Execution-policy error on the activate line? Run once:
   `Set-ExecutionPolicy -Scope Process Bypass` then retry.
 
@@ -121,7 +126,7 @@ Fill the form → **Generate Proposal** → edit/regenerate sections →
 
 | Problem | Fix |
 |--------|------|
-| `Failed building wheel for pydantic-core` / `link.exe not found` | You're on Python 3.13/3.14. Install **Python 3.12** and recreate the venv with `py -3.12 -m venv .venv`. |
+| `Failed building wheel for ...` / `link.exe not found` | You're using the **full** `requirements.txt` on the newest Python. Use `pip install -r requirements-lite.txt` instead (works on 3.14), or use Python 3.10–3.12 for the full set. |
 | `python` not recognized | Reinstall Python with **Add to PATH** ticked, restart PC. |
 | `npm` not recognized | Reinstall Node.js, restart PC. |
 | activate script error | `Set-ExecutionPolicy -Scope Process Bypass`, then retry. |

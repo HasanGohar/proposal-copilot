@@ -1,10 +1,24 @@
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-pydantic==2.10.4
-pydantic-settings==2.7.1
-python-dotenv==1.0.1
+# FULL dependencies — includes knowledge-base retrieval (Qdrant + embeddings).
+#
+# ⚠️ Python version note:
+#   - The core web stack below installs cleanly on Python 3.10–3.14 (wheels only).
+#   - BUT `sentence-transformers` pulls in PyTorch, which is usually slow to
+#     publish wheels for the newest Python. If `pip install` tries to compile
+#     torch (or fails to find a wheel), use Python 3.10–3.12 for the full stack,
+#     OR use `requirements-lite.txt` (works on any modern Python incl. 3.14).
+#
+# The app runs fine on the lite set; these two extras only power retrieval/
+# evidence, which also needs the original Qdrant database attached.
+
+fastapi==0.137.0
+uvicorn[standard]==0.49.0
+pydantic==2.13.4
+pydantic-settings==2.14.1
+python-dotenv==1.2.2
 httpx==0.28.1
+python-docx==1.2.0
+python-multipart==0.0.32
+
+# --- Knowledge-base retrieval (see Python version note above) ---
 qdrant-client==1.12.1
 sentence-transformers==3.3.1
-python-docx==1.1.2
-python-multipart==0.0.20
